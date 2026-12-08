@@ -38,6 +38,20 @@ PerformanceTest >> testChangeNotesOfSeq [
 ]
 
 { #category : 'tests' }
+PerformanceTest >> testForgetInvalidActiveDSP [
+	"A stand-in Performance, never the real one; a null ExternalAddress plays the invalid DSP"
+
+	| performance |
+	performance := Performance basicNew.
+	performance activeDSP: ExternalAddress new.
+	performance forgetInvalidActiveDSP.
+	self assert: performance activeDSP isNil.
+	performance activeDSP: #live.
+	performance forgetInvalidActiveDSP.
+	self assert: performance activeDSP equals: #live
+]
+
+{ #category : 'tests' }
 PerformanceTest >> testSetBpm [
 
 perf bpm: 240.

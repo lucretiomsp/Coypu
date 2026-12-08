@@ -82,6 +82,14 @@ Performance class >> forPhuck: aPhuckVM [
 	^ instance
 ]
 
+{ #category : 'system startup' }
+Performance class >> forgetInvalidDSPs [
+	"Run by Phausto at image start-up (DSP class >> #startUp:)"
+
+	<phaustoStartUp>
+	uniqueInstance ifNotNil: [ :performance | performance forgetInvalidActiveDSP ]
+]
+
 { #category : 'instance creation' }
 Performance class >> new [ 
 
@@ -279,6 +287,14 @@ Performance >> forPhuck: aPhuckVM [
 		performer: PerformerPhuck new;
 		activePhuckVM: aPhuckVM.
 	^ self
+]
+
+{ #category : 'system startup' }
+Performance >> forgetInvalidActiveDSP [
+	"After an image restart the active DSP has no native object any more (null handle): drop it.
+	 Coypu does not depend on Phausto, hence #isNull instead of naming DSP"
+
+	((activeDSP respondsTo: #isNull) and: [ activeDSP isNull ]) ifTrue: [ activeDSP := nil ]
 ]
 
 { #category : 'accessing' }

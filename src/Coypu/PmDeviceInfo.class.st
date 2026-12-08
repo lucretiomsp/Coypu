@@ -4,7 +4,7 @@ Class {
 	#classVars : [
 		'OFFSET_INPUT',
 		'OFFSET_INTERF',
-		'OFFSET_ISVIRTUAL',
+		'OFFSET_IS_VIRTUAL',
 		'OFFSET_NAME',
 		'OFFSET_OPENED',
 		'OFFSET_OUTPUT',
@@ -15,16 +15,10 @@ Class {
 }
 
 { #category : 'field definition' }
-PmDeviceInfo class >> fieldsDesc [ 
-^ #(
-int structVersion;
-char* interf;
-char* name;
-int input;
-int output;
-int opened;
-int isVirtual;
-)
+PmDeviceInfo class >> fieldsDesc [
+
+	^ #( int structVersion #';' char #* interf #';' char #* name #';' int input #';' int output #';' int opened #';' int is_virtual
+	     #';' )
 ]
 
 { #category : 'accessing - structure variables' }
@@ -51,6 +45,12 @@ PmDeviceInfo >> interf: anObject [
 	handle pointerAt: OFFSET_INTERF put: anObject getHandle.
 ]
 
+{ #category : 'accessing' }
+PmDeviceInfo >> interfaceString [
+
+	^ (handle pointerAt: OFFSET_INTERF) utf8StringFromCString
+]
+
 { #category : 'accessing - structure variables' }
 PmDeviceInfo >> isVirtual [
 	"This method was automatically generated"
@@ -64,6 +64,18 @@ PmDeviceInfo >> isVirtual: anObject [
 ]
 
 { #category : 'accessing - structure variables' }
+PmDeviceInfo >> is_virtual [
+	"This method was automatically generated"
+	^handle signedLongAt: OFFSET_IS_VIRTUAL
+]
+
+{ #category : 'accessing - structure variables' }
+PmDeviceInfo >> is_virtual: anObject [
+	"This method was automatically generated"
+	handle signedLongAt: OFFSET_IS_VIRTUAL put: anObject
+]
+
+{ #category : 'accessing - structure variables' }
 PmDeviceInfo >> name [
 	"This method was automatically generated"
 	^ExternalData fromHandle: (handle pointerAt: OFFSET_NAME) type: ExternalType char asPointerType
@@ -73,6 +85,12 @@ PmDeviceInfo >> name [
 PmDeviceInfo >> name: anObject [
 	"This method was automatically generated"
 	handle pointerAt: OFFSET_NAME put: anObject getHandle.
+]
+
+{ #category : 'accessing' }
+PmDeviceInfo >> nameString [
+
+	^ (handle pointerAt: OFFSET_NAME) utf8StringFromCString
 ]
 
 { #category : 'accessing - structure variables' }
