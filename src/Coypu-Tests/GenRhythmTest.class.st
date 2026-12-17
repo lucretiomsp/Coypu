@@ -15,6 +15,13 @@ GenRhythmTest >> testAsStringRoundTrip [
 ]
 
 { #category : 'tests' }
+GenRhythmTest >> testEqualityIgnoresNames [
+
+	self assert: (GenRhythm named: #a pattern: 'x.x.') equals: (GenRhythm named: #b pattern: 'x.x.').
+	self deny: (GenRhythm pattern: 'x.x.') equals: (GenRhythm pattern: 'xx..')
+]
+
+{ #category : 'tests' }
 GenRhythmTest >> testFittedToALongerLaneTiles [
 
 	self assert: ((GenRhythm pattern: 'x..') fittedTo: 7) asString equals: 'x..x..x'

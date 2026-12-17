@@ -18,5 +18,8 @@ BaselineOfCoypu >> baseline: spec [
 
 			"Project packages"
 			spec
-				package: 'Coypu' with: [ spec requires: 'OSC' ].]
+				package: 'Coypu' with: [ spec requires: #( 'OSC' 'Phausto' ) ];
+				package: 'Coypu-Tests' with: [ spec requires: #( 'Coypu' ) ].
+
+			spec group: 'default' with: #( 'Coypu' 'Coypu-Tests' ) ]
 ]

@@ -57,6 +57,16 @@ MIDIReceiverTest >> testCloseStopsReceiving [
 ]
 
 { #category : 'asserting' }
+MIDIReceiverTest >> testCloseTwiceIsHarmless [
+
+	| receiver |
+	receiver := MIDIReceiver new.
+	receiver openWithDevice: deviceName.
+	receiver close.
+	receiver close
+]
+
+{ #category : 'asserting' }
 MIDIReceiverTest >> testCloseUnopenedIsHarmless [
 
 	MIDIReceiver new close

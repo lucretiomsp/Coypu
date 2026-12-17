@@ -16,6 +16,16 @@ SequencerTest >> setUp [
 ]
 
 { #category : 'tests' }
+SequencerTest >> testAddAssociationForDirtMesage [
+
+	| seq |
+	seq := 16 downbeats sound: 'cp'.
+	seq add: 'squiz' -> #( 0 1 2 ).
+	self assert: (seq dirtMessage includesKey: #squiz).
+	self assert: (seq dirtMessage includes: #( 0 1 2 ))
+]
+
+{ #category : 'tests' }
 SequencerTest >> testAddExtraParamsForKyma [
 
 | seq |
@@ -42,6 +52,22 @@ SequencerTest >> testArrayAsNotesForSeq [
 seq := 16 downbeats .
 seq notes: #(60 61 62 63).
 self assert: seq notes equals: #(60 61 62 63).
+]
+
+{ #category : 'tests' }
+SequencerTest >> testAsPolySeq [
+
+	| monoseq polyseq |
+	monoseq := 16 downbeats.
+	polyseq := monoseq asPolySeq.
+
+	self assert: polyseq isPolySeq.
+
+	self assert: polyseq gates equals: monoseq gates.
+	self assert: polyseq durations equals: monoseq durations.
+	self assert: polyseq noteIndex equals: monoseq noteIndex.
+	self assert: polyseq dirtMessage equals: monoseq dirtMessage.
+	self deny: (polyseq dirtMessage includesKey: 'n')
 ]
 
 { #category : 'tests' }
@@ -78,6 +104,19 @@ SequencerTest >> testDivisorFiresOnCorrectCycle [
 ]
 
 { #category : 'tests' }
+SequencerTest >> testDivisorFiresOnEvenCycle [
+
+	| seq events |
+	seq := 'c4 e4/2 g4' asMondoNotes.
+	"cycle 2 - e4 should fire"
+	events := seq queryFrom: 0 to: 1 cycle: 2.
+	self assert: events size equals: 3.
+	self assert: events first onset equals: 0.
+	self assert: (events at: 2) onset equals: 1 / 3.
+	self assert: (events at: 3) onset equals: 2 / 3
+]
+
+{ #category : 'tests' }
 SequencerTest >> testDivisorOf4 [
     | seq events |
     seq := 'c4 e4/4 g4' asMondoNotes.
@@ -105,6 +144,12 @@ SequencerTest >> testFlipSequencer [
 	tresillo := #( 3 8 ) euclidean flip.
 	seq := #( 0 1 1 0 1 1 0 1 ) asRhythm asSeq .
 	self assert: tresillo equals: seq
+]
+
+{ #category : 'tests' }
+SequencerTest >> testInitialize [
+
+	self assert: Sequencer new orbit > 0 & (Sequencer new orbit < 12)
 ]
 
 { #category : 'tests' }
@@ -190,6 +235,17 @@ SequencerTest >> testProgressionSeqKeyPreserved [
 ]
 
 { #category : 'tests' }
+SequencerTest >> testQueryFractionalOnsets [
+
+	| seq events |
+	seq := 'c4 e4 g4' asMondoNotes.
+	events := seq queryFrom: 0 to: 1 cycle: 1.
+	self assert: events first onset equals: 0.
+	self assert: (events at: 2) onset equals: 1 / 3.
+	self assert: (events at: 3) onset equals: 2 / 3
+]
+
+{ #category : 'tests' }
 SequencerTest >> testQueryRespectsGates [
 
 	| seq events |
@@ -207,6 +263,18 @@ SequencerTest >> testQueryReturnsAllEvents [
 	seq := 'c4 e4 g4' asMondoNotes.
 	events := seq queryFrom: 0 to: 1 cycle: 1.
 	self assert: events size equals: 3
+]
+
+{ #category : 'tests' }
+SequencerTest >> testQuerySubdivision [
+
+	| seq events |
+	seq := 'c4 [e4 g4]' asMondoNotes.
+	events := seq queryFrom: 0 to: 1 cycle: 1.
+	self assert: events size equals: 3.
+	self assert: events first onset equals: 0.
+	self assert: (events at: 2) onset equals: 1 / 2.
+	self assert: (events at: 3) onset equals: 3 / 4
 ]
 
 { #category : 'tests' }

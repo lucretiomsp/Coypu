@@ -68,6 +68,21 @@ MondoParserTest >> testAlternationPeriod [
 ]
 
 { #category : 'tests' }
+MondoParserTest >> testAlternationResolvesNotesAcrossCycles [
+
+	| seq |
+	seq := '<60 70 80>' asMondoNotes.
+	seq resolveCycle: 1.
+	self assert: seq notes first equals: 60.
+	seq resolveCycle: 2.
+	self assert: (seq notes at: 1) equals: 70.
+	seq resolveCycle: 3.
+	self assert: seq notes first equals: 80.
+	seq resolveCycle: 4.
+	self assert: (seq notes at: 1) equals: 60 "wraps"
+]
+
+{ #category : 'tests' }
 MondoParserTest >> testAlternationRestGateStillZero [
 	"Held note must never fire — gate stays 0 at rest positions"
 	| seq |
@@ -117,6 +132,18 @@ MondoParserTest >> testAlternationSpeedShift [
 ]
 
 { #category : 'tests' }
+MondoParserTest >> testAlternationWithRest [
+
+	| seq |
+	seq := '<c6 ~>' asMondoNotes.
+	seq resolveCycle: 1.
+	self assert: seq gates first equals: 1.
+	self assert: (seq notes at: 1) equals: 84. "c6 = 84"
+	seq resolveCycle: 2.
+	self assert: seq gates first equals: 0 "rest, no fire"
+]
+
+{ #category : 'tests' }
 MondoParserTest >> testAlternationWithSpeed [
 	| alt |
 	alt := MondoAlternation choices: #('a' 'b' 'c') speed: 3.
@@ -132,6 +159,19 @@ MondoParserTest >> testAsMondoNotes [
     self assert: seq cycleLengths equals: #(3 9 9 9 6 6).
     self assert: seq notes size equals: 6.
     self assert: seq gates size equals: 6.
+]
+
+{ #category : 'tests' }
+MondoParserTest >> testAsMondoNotesWithAlternation [
+
+	| seq |
+	seq := '<60 70>' asMondoNotes.
+	seq resolveCycle: 1.
+	self assert: seq notes first equals: 60.
+	seq resolveCycle: 2.
+	self assert: (seq notes at: 1) equals: 70.
+	seq resolveCycle: 3.
+	self assert: (seq notes at: 1) equals: 60
 ]
 
 { #category : 'tests' }
@@ -154,6 +194,18 @@ MondoParserTest >> testAsMondoSoundsAlternationResolves [
 	self assert: (seq phaustoGateDestinations first) equals: 'bdTrigger'.
 	seq resolveCycle: 2.
 	self assert: (seq phaustoGateDestinations first) equals: 'cpTrigger'
+]
+
+{ #category : 'tests' }
+MondoParserTest >> testAsMondoSoundsAlternationWithRest [
+
+	| seq |
+	seq := '<bd ~>' asMondoSounds.
+	seq resolveCycle: 1.
+	self assert: seq gates first equals: 1.
+	self assert: seq phaustoGateDestinations first equals: 'bdTrigger'.
+	seq resolveCycle: 2.
+	self assert: (seq gates at: 1) equals: 0
 ]
 
 { #category : 'tests' }
@@ -255,6 +307,17 @@ MondoParserTest >> testParseMondoLeavesBracketMultiply [
 		equals: { 'sd'->1. 'lt'->1. 'sd'->1. 'lt'->1. 'sd'->1. 'lt'->1 }.
 	self assert: ('cp [sd lt]*3' parseMondoLeaves) asArray
 		equals: { 'cp'->1. 'sd'->1. 'lt'->1. 'sd'->1. 'lt'->1. 'sd'->1. 'lt'->1 }
+]
+
+{ #category : 'tests' }
+MondoParserTest >> testResolveLookup [
+
+	| seq |
+	seq := '<60 70 80>' asMondoNotes.
+	seq resolveCycle: 1.
+	self assert: seq notes first equals: 60.
+	seq resolveCycle: 5.
+	self assert: (seq notes at: 1) equals: 70
 ]
 
 { #category : 'tests' }

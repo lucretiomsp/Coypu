@@ -9,6 +9,14 @@ Class {
 }
 
 { #category : 'tests' }
+GenPitchTest >> testEquality [
+
+	self assert: (GenPitch midi: 60 step: 0) equals: (GenPitch midi: 60 step: 0).
+	self assert: (GenPitch midi: 60 step: 0) hash equals: (GenPitch midi: 60 step: 0) hash.
+	self deny: (GenPitch midi: 60 step: 0) equals: (GenPitch midi: 60 step: 7)
+]
+
+{ #category : 'tests' }
 GenPitchTest >> testForms [
 
 	| pitch |
