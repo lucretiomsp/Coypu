@@ -21,6 +21,14 @@ PmDeviceInfo class >> fieldsDesc [
 	     #';' )
 ]
 
+{ #category : 'accessing' }
+PmDeviceInfo >> direction [
+
+	^ self input = 1
+		  ifTrue: [ #input ]
+		  ifFalse: [ #output ]
+]
+
 { #category : 'accessing - structure variables' }
 PmDeviceInfo >> input [
 	"This method was automatically generated"
